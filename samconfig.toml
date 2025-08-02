@@ -1,0 +1,111 @@
+# SAM Configuration File
+# Documentación: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-config.html
+
+version = 0.1
+
+[default]
+[default.global]
+[default.global.parameters]
+stack_name = "tienda-app-aws"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+tags = [
+    "Project=tienda-app-aws",
+    "Environment=default"
+]
+
+[default.build]
+[default.build.parameters]
+# Configuración para sam build
+cached = true
+parallel = true
+
+[default.deploy]
+[default.deploy.parameters]
+# Configuración para sam deploy
+stack_name = "tienda-app-aws"
+region = "us-east-1"
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+disable_rollback = false
+resolve_s3 = true
+image_repositories = []
+s3_prefix = "tienda-app-aws"
+tags = [
+    "Project=tienda-app-aws",
+    "Environment=default"
+]
+
+[default.local_start_api]
+[default.local_start_api.parameters]
+# Configuración para sam local start-api
+warm_containers = "EAGER"
+
+[default.local_start_lambda]
+[default.local_start_lambda.parameters]
+# Configuración para sam local start-lambda
+warm_containers = "EAGER"
+
+[default.local_invoke]
+[default.local_invoke.parameters]
+# Configuración para sam local invoke
+
+[default.sync]
+[default.sync.parameters]
+# Configuración para sam sync (desarrollo acelerado)
+watch = true
+
+# Configuración para entorno de desarrollo
+[dev]
+[dev.global]
+[dev.global.parameters]
+stack_name = "tienda-app-aws-dev"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+tags = [
+    "Project=tienda-app-aws",
+    "Environment=dev"
+]
+
+[dev.deploy]
+[dev.deploy.parameters]
+stack_name = "tienda-app-aws-dev"
+region = "us-east-1"
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+disable_rollback = false
+resolve_s3 = true
+s3_prefix = "tienda-app-aws-dev"
+tags = [
+    "Project=tienda-app-aws",
+    "Environment=dev"
+]
+
+# Configuración para entorno de producción
+[prod]
+[prod.global]
+[prod.global.parameters]
+stack_name = "tienda-app-aws-prod"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+tags = [
+    "Project=tienda-app-aws",
+    "Environment=prod"
+]
+
+[prod.deploy]
+[prod.deploy.parameters]
+stack_name = "tienda-app-aws-prod"
+region = "us-east-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+disable_rollback = false
+resolve_s3 = true
+s3_prefix = "tienda-app-aws-prod"
+tags = [
+    "Project=tienda-app-aws",
+    "Environment=prod"
+]
+parameter_overrides = [
+    "Environment=prod"
+]

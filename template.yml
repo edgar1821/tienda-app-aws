@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Lambda con Node.js 20.x + ES Modules (ES6)
+
+Resources:
+  MiFuncionLambda:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-mi-funcion-es6"
+      CodeUri: ./src
+      Handler: app.handler  # Asegúrate de usar la extensión `.mjs` o `type: module` en package.json
+      Runtime: nodejs20.x
+      Timeout: 15
+      MemorySize: 256
+      Environment:
+        Variables:
+          NODE_OPTIONS: "--enable-source-maps"  # Opcional: para soportar source maps
+      Events:
+        ApiTrigger:
+          Type: Api
+          Properties:
+            Path: /mi-endpoint
+            Method: POST
+
+Outputs:
+  ApiUrl:
+    Description: "Endpoint URL"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/mi-endpoint"
